@@ -19,7 +19,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://bunn-coffee.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://bunn-coffee-ivory.vercel.app"
   ),
   title: "BUNN — Single-Origin Specialty Coffee & Roastery",
   description:

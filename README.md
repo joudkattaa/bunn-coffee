@@ -2,6 +2,10 @@
 
 A cinematic specialty coffee website built around a continuous photographic journey from coffee cherry to espresso.
 
+**Live demo:** https://bunn-coffee-ivory.vercel.app
+
+**GitHub:** https://github.com/joudkattaa/bunn-coffee
+
 ## Features
 
 - Seven scroll-driven scenes with smooth camera movement, photographic transitions, roasting atmosphere and subtle espresso steam.
@@ -39,7 +43,7 @@ npm run build
 npm start
 ```
 
-`NEXT_PUBLIC_SITE_URL` can optionally set the canonical site origin; it defaults to `https://bunn-coffee.vercel.app`.
+`NEXT_PUBLIC_SITE_URL` can optionally set the canonical site origin; it defaults to `https://bunn-coffee-ivory.vercel.app`.
 
 ## Project structure
 
