@@ -64,13 +64,13 @@ export function Footer({ onOpenReserve }: FooterProps) {
               onClick={onOpenReserve}
               className="mt-2 inline-block text-[11px] uppercase tracking-[0.22em] text-[#d6a16e] border-b border-[#b47b49]/60 pb-0.5 hover:text-[#f2e8d8] transition-colors cursor-pointer"
             >
-              Reserve a Tasting
+              Reserve a table
             </button>
           </div>
 
           <div className="md:col-span-4 space-y-3">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#d6a16e]">
-              Harvest Notes
+              From the roastery
             </p>
             {subscribed ? (
               <p className="flex items-center gap-2 text-xs text-[#f2e8d8]">

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Suspense, useMemo, useRef } from "react";
+import { Canvas, useFrame, useThree, useLoader } from "@react-three/fiber";
 import * as THREE from "three";
 
 const FILM_ASSETS = [
@@ -133,14 +133,12 @@ const FRAGMENT_SHADER = /* glsl */ `
       col *= vec3(1.04, 0.96, 0.86);
       col = pow(max(col, vec3(0.0)), vec3(1.08));
     } else if (idx == 6) {
-      // Deep moody espresso chiaroscuro & rich caramel crema lift (removes bright tray glare)
-      float luma = dot(col, vec3(0.299, 0.587, 0.114));
-      vec3 darkBase = col * vec3(0.56, 0.40, 0.28);
-      vec3 cremaTone = col * vec3(1.12, 0.82, 0.56);
-      float warmMask = smoothstep(0.06, 0.22, col.r - col.b);
-      col = mix(darkBase, cremaTone, warmMask);
-      col = mix(col, vec3(0.08, 0.04, 0.02), (1.0 - warmMask) * smoothstep(0.55, 0.95, luma) * 0.58);
-      col = pow(max(col, vec3(0.0)), vec3(1.16));
+      // Keep natural ivory ceramics and warm caramel highlights.
+      col *= vec3(1.02, 0.98, 0.93);
+      col = pow(max(col, vec3(0.0)), vec3(1.015));
+      float portrait = 1.0 - smoothstep(0.7, 1.0, uResolution.x / uResolution.y);
+      float edge = smoothstep(0.68, 0.78, uv.y) + (1.0 - smoothstep(0.19, 0.28, uv.y));
+      col = mix(col, vec3(0.106, 0.075, 0.051), clamp(edge * portrait, 0.0, 1.0));
     }
     return col;
   }
@@ -166,8 +164,8 @@ const FRAGMENT_SHADER = /* glsl */ `
       return gradeScene(sampleSafe(uTex2, uv), 2, localT, screenUv);
     } else if (idx == 3) {
       // Rotating hero coffee bean with subtle zoom & perspective drift
-      float zoom = mix(0.96, 1.34, smoothstep(0.0, 1.0, localT));
-      float rot = mix(-0.34, 0.44, localT) + parallax.x * 0.06;
+      float zoom = mix(1.12, 1.34, smoothstep(0.0, 1.0, localT));
+      float rot = mix(-0.07, 0.09, localT) + parallax.x * 0.06;
       vec2 focus = vec2(0.50, 0.50) + parallax * 0.02;
       vec2 uv = coverUv(screenUv, uAsp3.x / uAsp3.y, viewAspect, zoom, focus, rot);
       // Seamless deep espresso fill outside zoomed-out corners
@@ -192,8 +190,8 @@ const FRAGMENT_SHADER = /* glsl */ `
       return gradeScene(sampleSafe(uTex5, uv), 5, localT, screenUv);
     } else {
       // Close-up extraction pour & swirling crema
-      float zoom = mix(1.38, 1.12, smoothstep(0.0, 1.0, localT));
-      vec2 focus = mix(vec2(0.49, 0.48), vec2(0.50, 0.50), localT) + parallax * 0.018;
+      float zoom = mix(1.08, 1.03, smoothstep(0.0, 1.0, localT));
+      vec2 focus = vec2(0.50, 0.50) + parallax * 0.018;
       vec2 uv = coverUv(screenUv, uAsp6.x / uAsp6.y, viewAspect, zoom, focus, -0.02 * (1.0 - localT));
       return gradeScene(sampleSafe(uTex6, uv), 6, localT, screenUv);
     }
@@ -204,7 +202,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec2 parallax = vec2(-uPointer.x, -uPointer.y) * 0.85;
 
     // 7 continuous chapters spanning progress 0..1 (6 smooth transitions)
-    float seg = clamp(uProgress, 0.0, 0.9999) * 6.0;
+    float seg = clamp(uProgress, 0.0, 0.9999) * 7.0;
     float idxF = floor(seg);
     float frac = seg - idxF;
     int idx = int(idxF);
@@ -216,40 +214,43 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec2 dir = vUv - 0.5;
     float dist = length(dir);
     float swirl = fbm(vUv * 4.5 + vec2(uTime * 0.06, uProgress * 2.5));
-    vec2 warpOut = vUv + dir * (-tBlend * 0.095) + (swirl - 0.5) * tBlend * 0.045;
+    vec2 warpOut = vUv + dir * (-tBlend * 0.025) + (swirl - 0.5) * tBlend * 0.008;
     vec2 warpIn = vUv + dir * ((1.0 - tBlend) * 0.085) + (swirl - 0.5) * (1.0 - tBlend) * 0.035;
 
     vec3 colA = vec3(0.0);
     vec3 colB = vec3(0.0);
-    float localA = clamp(frac * 0.85 + 0.15, 0.0, 1.0);
-    float localB = clamp(frac * 0.25, 0.0, 1.0);
+    float localA = frac;
+    float localB = 0.0;
 
     if (idx == 0) {
       colA = getSceneColor(0, frac, warpOut, viewAspect, parallax);
-      colB = getSceneColor(1, localB, warpIn, viewAspect, parallax);
+      colB = getSceneColor(1, localB, vUv, viewAspect, parallax);
     } else if (idx == 1) {
       colA = getSceneColor(1, localA, warpOut, viewAspect, parallax);
-      colB = getSceneColor(2, localB, warpIn, viewAspect, parallax);
+      colB = getSceneColor(2, localB, vUv, viewAspect, parallax);
     } else if (idx == 2) {
       colA = getSceneColor(2, localA, warpOut, viewAspect, parallax);
-      colB = getSceneColor(3, localB, warpIn, viewAspect, parallax);
+      colB = getSceneColor(3, localB, vUv, viewAspect, parallax);
     } else if (idx == 3) {
       colA = getSceneColor(3, localA, warpOut, viewAspect, parallax);
-      colB = getSceneColor(4, localB, warpIn, viewAspect, parallax);
+      colB = getSceneColor(4, localB, vUv, viewAspect, parallax);
     } else if (idx == 4) {
       colA = getSceneColor(4, localA, warpOut, viewAspect, parallax);
-      colB = getSceneColor(5, localB, warpIn, viewAspect, parallax);
-    } else {
+      colB = getSceneColor(5, localB, vUv, viewAspect, parallax);
+    } else if (idx == 5) {
       colA = getSceneColor(5, localA, warpOut, viewAspect, parallax);
-      colB = getSceneColor(6, localB, warpIn, viewAspect, parallax);
+      colB = getSceneColor(6, localB, vUv, viewAspect, parallax);
+    } else {
+      colA = getSceneColor(6, frac, vUv, viewAspect, parallax);
+      colB = colA;
     }
 
     // Organic feathered dissolve mask using FBM noise + gentle radial iris
-    float maskEdge = smoothstep(0.0, 1.0, tBlend * 1.35 - swirl * 0.25 - dist * 0.12 + 0.1);
+    float maskEdge = smoothstep(0.0, 1.0, tBlend + sin(tBlend * 3.14159) * (swirl - 0.5) * 0.24);
     vec3 col = mix(colA, colB, maskEdge);
 
     // Subtle warm caramel light-leak pulse right across transition seams
-    float seamGlow = sin(tBlend * 3.14159) * (0.14 + 0.08 * smoothstep(0.6, 0.0, dist));
+    float seamGlow = sin(tBlend * 3.14159) * (0.035 + 0.02 * smoothstep(0.6, 0.0, dist));
     vec3 leakColor = (idx == 0) ? vec3(0.42, 0.16, 0.10) : vec3(0.55, 0.33, 0.16);
     col += leakColor * seamGlow * (0.55 + 0.45 * swirl);
 
@@ -266,16 +267,17 @@ const FRAGMENT_SHADER = /* glsl */ `
     }
 
     // Delicate curling espresso steam wisps during final Extraction (progress ~0.85..1.0)
-    float steamWeight = smoothstep(0.82, 0.94, uProgress);
+    float steamWeight = smoothstep(0.82, 0.91, uProgress);
+    float steamCenter = mix(0.48, 0.60, smoothstep(0.7, 1.7, viewAspect));
     if (steamWeight > 0.005) {
       vec2 stUv = vec2(
-        (vUv.x - 0.5) * 6.5 + sin(vUv.y * 6.0 - uTime * 0.9) * 0.42,
+        (vUv.x - steamCenter) * 9.5 + sin(vUv.y * 6.0 - uTime * 0.9) * 0.42,
         vUv.y * 3.0 - uTime * 0.42
       );
       float steamN = fbm(stUv);
-      float centerPlume = exp(-pow((vUv.x - 0.5) * 3.4, 2.0));
+      float centerPlume = exp(-pow((vUv.x - steamCenter) * 7.0, 2.0));
       float hMask = smoothstep(0.38, 0.62, vUv.y) * smoothstep(1.02, 0.64, vUv.y);
-      float steamAmt = smoothstep(0.42, 0.84, steamN) * centerPlume * hMask * steamWeight * 0.34;
+      float steamAmt = smoothstep(0.42, 0.84, steamN) * centerPlume * hMask * steamWeight * 0.10;
       col += vec3(0.95, 0.89, 0.80) * steamAmt;
     }
 
@@ -289,7 +291,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     col = mix(col, vec3(0.06, 0.032, 0.018), max(botScrim, topScrim));
 
     // Fine subtle analog film grain
-    float grain = (hash(vUv * uResolution + fract(uTime) * 100.0) - 0.5) * 0.028;
+    float grain = (hash(vUv * uResolution + fract(uTime) * 100.0) - 0.5) * 0.009;
     col = clamp(col + grain, 0.0, 1.0);
 
     gl_FragColor = vec4(col, 1.0);
@@ -318,18 +320,7 @@ function CinemaQuad({ progressRef }: CinemaQuadProps) {
   const smoothP = useRef(0);
   const smoothPtr = useRef(new THREE.Vector2(0, 0));
 
-  const textures = useMemo(() => {
-    const loader = new THREE.TextureLoader();
-    return FILM_ASSETS.map((src) => {
-      const tex = loader.load(src);
-      tex.minFilter = THREE.LinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.generateMipmaps = false;
-      tex.wrapS = THREE.ClampToEdgeWrapping;
-      tex.wrapT = THREE.ClampToEdgeWrapping;
-      return tex;
-    });
-  }, []);
+  const textures = useLoader(THREE.TextureLoader, FILM_ASSETS.map((src, index) => index === 6 && size.width < 768 ? "/images/journey-extraction-mobile.jpg" : src));
 
   // Ambient dust motes / forest pollen / roasting embers
   const particleData = useMemo(() => {
@@ -357,13 +348,13 @@ function CinemaQuad({ progressRef }: CinemaQuadProps) {
       uTex4: { value: textures[4] },
       uTex5: { value: textures[5] },
       uTex6: { value: textures[6] },
-      uAsp0: { value: new THREE.Vector2(1344, 756) },
-      uAsp1: { value: new THREE.Vector2(1344, 756) },
-      uAsp2: { value: new THREE.Vector2(1344, 756) },
-      uAsp3: { value: new THREE.Vector2(1344, 756) },
-      uAsp4: { value: new THREE.Vector2(1344, 756) },
-      uAsp5: { value: new THREE.Vector2(1344, 756) },
-      uAsp6: { value: new THREE.Vector2(1600, 1067) },
+      uAsp0: { value: new THREE.Vector2(textures[0].image.width, textures[0].image.height) },
+      uAsp1: { value: new THREE.Vector2(textures[1].image.width, textures[1].image.height) },
+      uAsp2: { value: new THREE.Vector2(textures[2].image.width, textures[2].image.height) },
+      uAsp3: { value: new THREE.Vector2(textures[3].image.width, textures[3].image.height) },
+      uAsp4: { value: new THREE.Vector2(textures[4].image.width, textures[4].image.height) },
+      uAsp5: { value: new THREE.Vector2(textures[5].image.width, textures[5].image.height) },
+      uAsp6: { value: new THREE.Vector2(textures[6].image.width, textures[6].image.height) },
       uProgress: { value: 0 },
       uTime: { value: 0 },
       uPointer: { value: new THREE.Vector2(0, 0) },
@@ -372,11 +363,7 @@ function CinemaQuad({ progressRef }: CinemaQuadProps) {
     [textures]
   );
 
-  useEffect(() => {
-    return () => {
-      textures.forEach((t) => t.dispose());
-    };
-  }, [textures]);
+
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -429,7 +416,7 @@ function CinemaQuad({ progressRef }: CinemaQuadProps) {
       posAttr.needsUpdate = true;
 
       const pMat = particlesRef.current.material as THREE.PointsMaterial;
-      pMat.opacity = 0.24 + isRoast * 0.48 + isGrind * 0.26;
+      pMat.opacity = 0.07 + isRoast * 0.14 + isGrind * 0.10;
       if (isRoast > 0.3) {
         pMat.color.setHex(0xe89b52); // glowing roasting embers
       } else if (isGrind > 0.3) {
@@ -463,7 +450,7 @@ function CinemaQuad({ progressRef }: CinemaQuadProps) {
         </bufferGeometry>
         <pointsMaterial
           color="#e6d3b2"
-          size={3.2}
+          size={1.5}
           sizeAttenuation={false}
           transparent
           opacity={0.28}
@@ -493,7 +480,7 @@ export function CinemaEngine({
       gl={{
         antialias: false,
         powerPreference: "high-performance",
-        alpha: false,
+        alpha: true,
       }}
       onCreated={({ gl }) => {
         gl.domElement.addEventListener("webglcontextlost", (e) => {
@@ -503,7 +490,7 @@ export function CinemaEngine({
       }}
       className="h-full w-full block"
     >
-      <CinemaQuad progressRef={progressRef} />
+      <Suspense fallback={null}><CinemaQuad progressRef={progressRef} /></Suspense>
     </Canvas>
   );
 }

@@ -13,12 +13,6 @@ export function StorySection({ onOpenReserve }: StorySectionProps) {
   const activeLot =
     ORIGIN_LOTS.find((l) => l.id === selectedLotId) ?? ORIGIN_LOTS[0];
 
-  const sensoryEntries = [
-    { label: "Acidity", value: activeLot.sensory.acidity },
-    { label: "Sweetness", value: activeLot.sensory.sweetness },
-    { label: "Body", value: activeLot.sensory.body },
-    { label: "Aroma", value: activeLot.sensory.aroma },
-  ];
 
   return (
     <section
@@ -81,23 +75,12 @@ export function StorySection({ onOpenReserve }: StorySectionProps) {
               {activeLot.story}
             </p>
 
-            {/* Minimal inline sensory bars */}
-            <div className="grid max-w-md grid-cols-2 gap-x-8 gap-y-4 pt-2">
-              {sensoryEntries.map((entry) => (
-                <div key={entry.label} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.2em]">
-                    <span className="text-[#e6d9c4]/80">{entry.label}</span>
-                    <span className="text-[#d6a16e]">{entry.value}</span>
-                  </div>
-                  <div className="h-[2px] w-full bg-[#f2e8d8]/15">
-                    <div
-                      className="h-full bg-[#d6a16e] transition-all duration-700 ease-out"
-                      style={{ width: `${entry.value}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
+            <dl className="origin-facts">
+              <div><dt>Process</dt><dd>{activeLot.process}</dd></div>
+              <div><dt>Variety</dt><dd>{activeLot.varietal}</dd></div>
+              <div><dt>Roast</dt><dd>{activeLot.roastLevel}</dd></div>
+              <div><dt>In the cup</dt><dd>{activeLot.notes.join(", ")}</dd></div>
+            </dl>
 
             <div className="pt-2">
               <button
@@ -105,13 +88,13 @@ export function StorySection({ onOpenReserve }: StorySectionProps) {
                 onClick={onOpenReserve}
                 className="text-[11px] uppercase tracking-[0.24em] text-[#f2e8d8] border-b border-[#b47b49] pb-1 hover:text-[#d6a16e] transition-colors cursor-pointer"
               >
-                Book a Friday Cupping Flight
+                Join a Friday tasting
               </button>
             </div>
           </div>
 
           {/* Right: Atmospheric roastery photograph */}
-          <div className="lg:col-span-5 relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5] overflow-hidden rounded-sm shadow-2xl shadow-black/45">
+          <div className="lg:col-span-5 relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5] overflow-hidden">
             <Image
               src="/images/story-roastery.jpg"
               alt="BUNN minimalist timber and plaster specialty coffee bar"

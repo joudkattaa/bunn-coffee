@@ -1,115 +1,61 @@
-# BUNN — Immersive 3D Specialty Coffee Experience
+﻿# BUNN — Specialty Coffee & Roastery
 
-A luxury minimalist specialty coffee portfolio website built with **Next.js**, **TypeScript**, **Tailwind CSS**, **Three.js / React Three Fiber**, and **GSAP ScrollTrigger**.
+A cinematic specialty coffee website built around a continuous photographic journey from coffee cherry to espresso.
 
-![BUNN Hero — Single-origin roasted Arabica coffee bean](public/images/hero-bean.jpg)
+## Features
 
----
+- Seven scroll-driven scenes with smooth camera movement, photographic transitions, roasting atmosphere and subtle espresso steam.
+- A café menu with category filters, tasting notes, product photography and detail dialogs.
+- An origin selector covering Ethiopia, Colombia and Guatemala.
+- Responsive desktop and mobile layouts, mobile navigation and an espresso photograph composed for each screen size.
+- Reduced-motion presentation and a photographic fallback when WebGL is unavailable.
+- Local image assets, optimized Next.js images, page metadata and Open Graph preview.
 
-## Highlights
+## Screenshots
 
-- **Cinematic 3D Hero** — Procedurally sculpted Arabica coffee bean with paired canvas PBR maps (diffuse, bump, roughness), orbiting crimson coffee cherries, floating golden dust motes, pointer parallax, and scroll-linked exit choreography.
-- **Scroll-Driven "From Farm to Cup" Journey** — A pinned 6-act scrollytelling experience powered by GSAP ScrollTrigger driving a single Three.js / React Three Fiber diorama without per-frame React re-renders:
-  1. **The Branch** — Swaying olive branch, glossy leaves, and ripe crimson cherries
-  2. **The Harvest** — Cherries detaching into a sunlit spiral
-  3. **Green Origin** — Washed raw green coffee beans in morning light
-  4. **The Roast** — Dynamic green → cinnamon → espresso roast shader ramp with drifting volumetric smoke plumes and amber glow
-  5. **The Grind** — Swirling cascade of fine ground-coffee particles pouring into a cone
-  6. **Extraction** — Sculpted stoneware espresso cup & saucer, golden crema stream, tiger-striped crema swirl, and rising steam
-- **Interactive Tasting Menu** — Warm cream editorial gallery featuring **Espresso**, **Milk**, **Cold Brew**, and **Desserts** with functional category filtering, animated hover reveals, and an interactive **Tasting Note Detail Modal** (origin, elevation, recipe, pairing).
-- **Editorial Story & Origin Lot Explorer** — Parallax photography paired with an interactive single-origin sensory profile switcher (*Yirgacheffe*, *Huila*, *Antigua*).
-- **Responsive & Accessible** — Mobile navigation drawer, stacked editorial journey layout on small screens, full `prefers-reduced-motion` support, and automatic WebGL capability / context-loss fallbacks.
-- **Zero Backend Required** — All interactive controls (category filters, origin explorer, tasting modal, fictional reservation form, newsletter dispatch) work entirely client-side.
+![BUNN desktop coffee journey](docs/screenshots/desktop.png)
+![Café menu](docs/screenshots/menu.png)
+<img src="docs/screenshots/mobile.png" alt="BUNN espresso scene on mobile" width="300" />
 
----
+## Technologies
 
-## Tech Stack
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, Three.js, React Three Fiber, GSAP ScrollTrigger and Lucide icons. Cormorant Garamond and DM Sans are loaded through `next/font`.
 
-| Layer | Technology |
-| --- | --- |
-| Framework | Next.js 16 (App Router, Turbopack) |
-| Language | TypeScript (strict) |
-| Styling | Tailwind CSS v4 + CSS Custom Properties |
-| 3D / WebGL | Three.js, React Three Fiber, Drei |
-| Motion | GSAP + ScrollTrigger |
-| Icons | Lucide React |
-| Typography | `Cormorant Garamond` & `DM Sans` (`next/font/google`) |
+## Run locally
 
----
-
-## Visual Identity
-
-- **Espresso Brown** `#2B1912` (deep shadow `#1A0F0A`)
-- **Warm Cream** `#F4EBDD`
-- **Olive Green** `#414C35`
-- **Caramel** `#B47B49`
-
----
-
-## Project Structure
-
-```text
-bunn-coffee/
-├── public/images/          # Cohesive local photography (no external hotlinks)
-├── src/
-│   ├── app/
-│   │   ├── globals.css     # Brand tokens, typography, grain texture, motion CSS
-│   │   ├── layout.tsx      # Google Fonts & SEO / OpenGraph metadata
-│   │   └── page.tsx        # Entry route
-│   ├── components/
-│   │   ├── CoffeeExperience.tsx
-│   │   ├── Navbar.tsx
-│   │   ├── HeroSection.tsx / HeroScene.tsx
-│   │   ├── JourneySection.tsx / JourneyScene.tsx
-│   │   ├── MenuSection.tsx
-│   │   ├── StorySection.tsx
-│   │   ├── ReservationModal.tsx
-│   │   ├── Footer.tsx
-│   │   └── WebGLErrorBoundary.tsx
-│   ├── data/bunn.ts        # Chapters, menu items, origin lots & fictional studio info
-│   ├── hooks/useMotionPreferences.ts
-│   └── lib/coffeeGeometry.ts # Procedural 3D geometries & canvas PBR textures
-├── next.config.ts
-├── vercel.json
-└── package.json
-```
-
----
-
-## Getting Started
+Requires Node.js 22 LTS or newer and npm.
 
 ```bash
-# Install dependencies
-npm install
-
-# Run development server
+npm ci
 npm run dev
-
-# Run quality checks
-npm run lint
-npm run typecheck
-
-# Build for production
-npm run build
-npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000. No API keys or backend services are required. The first build needs internet access to download Google Fonts.
 
----
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
 
-## Deploying to Vercel
+`NEXT_PUBLIC_SITE_URL` can optionally set the canonical site origin; it defaults to `https://bunn-coffee.vercel.app`.
 
-This repository is pre-configured for Vercel (`vercel.json` and Next.js App Router image optimization):
+## Project structure
 
-1. Push the repository to GitHub (when approved).
-2. Import the project in the [Vercel Dashboard](https://vercel.com/new).
-3. Keep the default **Next.js** build command (`npm run build`) and deploy.
+- `src/components/CinemaExperience.tsx`: scene copy, scroll timeline, controls and accessible fallback.
+- `src/components/CinemaEngine.tsx`: photographic WebGL renderer and atmospheric animation.
+- `src/components/MenuSection.tsx`: menu filters and tasting details.
+- `src/data/bunn.ts`: menu, origin and café data.
+- `public/images/`: locally served photography.
+- `src/app/globals.css`: brand palette, typography and responsive layouts.
 
----
+## Deployment
 
-## Image Credits & Disclaimer
+Configured for Vercel's free Hobby plan using the Next.js preset. Install with `npm ci` and build with `npm run build`; no paid add-ons are required.
 
-- Hero and journey origin visuals (`hero-bean.jpg`, `journey-branch.jpg`, `journey-harvest.jpg`, `journey-green.jpg`, `journey-roast.jpg`, `journey-grind.jpg`) were custom generated for this project.
-- Menu, extraction, and story editorial photography is sourced from free-to-use photographs on [Pexels](https://www.pexels.com/) and stored locally under `public/images/` for fast, reliable loading.
-- **Note:** This is a creative portfolio project. The studio address, phone number, email, prices, newsletter signup, and reservation booking are fictional.
+## Demonstration and imagery
+
+BUNN is a fictional café demonstration. Prices, contact details, reservations and newsletter confirmations are illustrative. Forms validate locally; they do not send emails or create real bookings.
+
+Journey imagery and the final espresso photograph include AI-generated visuals created for this project. Existing menu and café photography is stored locally; the original project credits Pexels as its source. Generated visuals are presented as brand imagery, not documentary photographs of a real café.

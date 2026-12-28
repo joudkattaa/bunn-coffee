@@ -164,7 +164,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 export const MENU_ITEMS: MenuItem[] = [
   {
     id: "single-origin-espresso",
-    name: "Signature Espresso",
+    name: "Espresso",
     category: "Espresso",
     price: "$4.80",
     shortNote: "Bergamot · Dark Cacao · Toasted Fig",
@@ -181,7 +181,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "cardamom-cortado",
-    name: "Cardamom Cortado",
+    name: "Cardamom cortado",
     category: "Espresso",
     price: "$5.40",
     shortNote: "Green Cardamom · Demerara · Velvet",
@@ -197,7 +197,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "velvet-cappuccino",
-    name: "Velvet Cappuccino",
+    name: "Cappuccino",
     category: "Milk",
     price: "$5.80",
     shortNote: "Roasted Hazelnut · Silk Foam · Cocoa",
@@ -214,7 +214,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "honey-oat-latte",
-    name: "Caramelized Honey Latte",
+    name: "Honey oat latte",
     category: "Milk",
     price: "$6.40",
     shortNote: "Wildflower Honey · Oat Milk · Nutmeg",
@@ -230,7 +230,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "slow-drip-cold-brew",
-    name: "18-Hour Slow Cold Brew",
+    name: "Cold brew",
     category: "Cold Brew",
     price: "$6.00",
     shortNote: "Black Cherry · Molasses · Crisp Finish",
@@ -247,7 +247,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "layered-iced-latte",
-    name: "Iced Amber Latte",
+    name: "Iced latte",
     category: "Cold Brew",
     price: "$6.20",
     shortNote: "Brown Butter · Cold Milk · Espresso Ribbon",
@@ -263,16 +263,16 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "house-tiramisu",
-    name: "House Espresso Tiramisu",
+    name: "Tiramisu",
     category: "Desserts",
     price: "$8.90",
     shortNote: "Savoiardi · Mascarpone · Single-Origin Soak",
     description:
       "Prepared fresh each dawn with espresso-soaked ladyfingers, whipped mascarpone cream, and a fine veil of Dutch-process cacao.",
-    origin: "House Pastry Studio",
+    origin: "BUNN bakery",
     elevation: "Baked Daily",
     recipe: "Chilled 24 hrs · dusted to order",
-    pairing: "Signature Espresso",
+    pairing: "Espresso",
     tastingNotes: ["Mascarpone", "Roasted Espresso", "Dark Cacao"],
     image: "/images/menu-tiramisu.jpg",
     imageAlt: "Classic layered espresso tiramisu dusted with dark cocoa powder",
@@ -280,7 +280,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "dark-espresso-tart",
-    name: "Dark Ganache Espresso Tart",
+    name: "Chocolate espresso tart",
     category: "Desserts",
     price: "$9.20",
     shortNote: "72% Valrhona · Sea Salt · Cocoa Crust",
@@ -289,14 +289,14 @@ export const MENU_ITEMS: MenuItem[] = [
     origin: "House Pastry Studio",
     elevation: "Small Batch",
     recipe: "Tempered dark chocolate · espresso infusion",
-    pairing: "18-Hour Slow Cold Brew",
+    pairing: "Cold brew",
     tastingNotes: ["Bitter Chocolate", "Maldon Salt", "Espresso"],
     image: "/images/menu-tart.jpg",
     imageAlt: "Glossy dark chocolate espresso ganache tart plated on matte black ceramic",
   },
   {
     id: "almond-croissant",
-    name: "Twice-Baked Almond Croissant",
+    name: "Almond croissant",
     category: "Desserts",
     price: "$6.80",
     shortNote: "Cultured Butter · Frangipane · Toasted Almond",
@@ -305,7 +305,7 @@ export const MENU_ITEMS: MenuItem[] = [
     origin: "House Pastry Studio",
     elevation: "48h Ferment",
     recipe: "27 laminated layers · toasted almond flakes",
-    pairing: "Velvet Cappuccino",
+    pairing: "Cappuccino",
     tastingNotes: ["Browned Butter", "Marzipan", "Caramelized Sugar"],
     image: "/images/menu-croissant.jpg",
     imageAlt: "Golden twice-baked almond croissant served beside latte art on warm wood",
@@ -382,7 +382,7 @@ export const BRAND_INFO = {
   name: "BUNN",
   tagline: "Specialty Coffee & Small-Batch Roastery",
   address: "14 Cedar Courtyard, Moda District",
-  city: "Istanbul, Türkiye (Fictional Studio)",
+  city: "Moda, Istanbul (demonstration café)",
   email: "hello@bunnroastery.example",
   phone: "+90 216 555 0148",
   hours: [
@@ -390,5 +390,5 @@ export const BRAND_INFO = {
     { days: "Sat – Sun", time: "08:30 – 20:30" },
     { days: "Cupping Bar", time: "Fridays · 16:00" },
   ],
-  note: "Portfolio demonstration — brand details, menu pricing, and reservations are fictional.",
+  note: "Demonstration café. Contact details and bookings are illustrative.",
 };

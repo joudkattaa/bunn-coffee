@@ -8,7 +8,7 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: "#film", label: "Film" },
+  { href: "#film", label: "Our coffee" },
   { href: "#menu", label: "Menu" },
   { href: "#origins", label: "Origins" },
   { href: "#contact", label: "Visit" },
@@ -41,12 +41,12 @@ export function Navbar({ onOpenReserve }: NavbarProps) {
             : "bg-transparent py-5"
         }`}
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 md:px-10">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-20">
           <a
             href="#film"
             id="nav-logo"
             aria-label="BUNN Home"
-            className="font-display text-xl tracking-[0.28em] font-medium text-[#f2e8d8] transition-opacity hover:opacity-80"
+            className="font-display text-3xl tracking-[0.16em] font-medium text-[#f2e8d8] transition-opacity hover:opacity-80"
           >
             BUNN
           </a>
@@ -60,7 +60,7 @@ export function Navbar({ onOpenReserve }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 id={`nav-${link.label.toLowerCase()}`}
-                className="text-[11px] uppercase tracking-[0.24em] text-[#f2e8d8]/82 transition-colors hover:text-[#d6a16e]"
+                className="text-[12px] tracking-[0.04em] text-[#f2e8d8]/82 transition-colors hover:text-[#d6a16e]"
               >
                 {link.label}
               </a>
@@ -72,7 +72,7 @@ export function Navbar({ onOpenReserve }: NavbarProps) {
               type="button"
               id="nav-reserve-btn"
               onClick={onOpenReserve}
-              className="hidden sm:inline-flex items-center rounded-full bg-[#f2e8d8]/14 backdrop-blur-sm px-4 py-1.5 text-[11px] uppercase tracking-[0.22em] text-[#f2e8d8] transition-all hover:bg-[#b47b49] hover:text-[#120905] cursor-pointer"
+              className="hidden sm:inline-flex items-center border-b border-[#f2e8d8]/50 px-1 py-1.5 text-[12px] tracking-[0.04em] text-[#f2e8d8] transition-all hover:bg-[#b47b49] hover:text-[#120905] cursor-pointer"
             >
               Reserve
             </button>
@@ -98,6 +98,7 @@ export function Navbar({ onOpenReserve }: NavbarProps) {
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
+        inert={!mobileOpen}
         aria-hidden={!mobileOpen}
       >
         <div className="flex h-full flex-col items-center justify-center gap-8 px-8 text-center">

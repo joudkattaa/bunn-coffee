@@ -111,3 +111,124 @@ body {
     animation: none !important;
   }
 }
+
+/* The film: restrained editorial typography over a continuous photographic world. */
+.cinema-track { height: 650svh; position: relative; background: var(--espresso-deep); }
+.cinema-screen { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
+.cinema-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(9,18,11,.62),transparent 72%),linear-gradient(0deg,rgba(18,9,5,.9),transparent 32%,transparent 78%,rgba(9,18,11,.3)); }
+.film-topline { position:absolute; top:112px; left:5.5%; right:5.5%; display:flex; justify-content:space-between; color:#f2e8d8a6; font-size:9px; letter-spacing:.22em; text-transform:uppercase; border-top:1px solid #f2e8d82e; padding-top:18px; }
+.film-caption { position:absolute; left:8%; bottom:24%; max-width:670px; padding-right:40px; animation:caption-in .85s ease both; }
+.eyebrow { display:flex; align-items:center; gap:12px; font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--cream-soft); }
+.eyebrow i { width:6px; height:6px; background:var(--caramel-light); border-radius:100%; box-shadow:0 0 16px #d6a16e70; }
+.film-caption h1,.film-caption h2 { font-family:var(--font-serif); font-weight:400; font-size:clamp(2.9rem,5.5vw,5.5rem); line-height:1.04; letter-spacing:-.035em; margin:23px 0 20px; text-wrap:balance; }
+.film-caption em { color:#e1c49f; font-weight:300; }
+.film-caption p { font-size:12px; color:#f2e8d8ba; letter-spacing:.065em; }
+.film-menu-link { display:inline-flex; align-items:center; gap:25px; padding:14px 0; margin-top:12px; border-bottom:1px solid #d6a16e; font-size:11px; letter-spacing:.1em; }
+.film-bottom { position:absolute; bottom:42px; left:5.5%; right:5.5%; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.film-scroll,.film-skip { display:flex; align-items:center; gap:13px; color:#f2e8d8dc; font-size:9px; text-transform:uppercase; letter-spacing:.18em; cursor:pointer; min-height:44px; }
+.film-scroll svg { animation:arrow-drift 2.8s ease-in-out infinite; }
+.film-detail { font-family:var(--font-serif); font-style:italic; font-size:16px; color:#e6d9c4b3; }
+.film-chapters { position:absolute; right:4.8%; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:2px; }
+.film-chapters button { display:flex; justify-content:flex-end; align-items:center; gap:14px; min-height:35px; min-width:44px; cursor:pointer; }
+.chapter-mark { width:13px; height:1px; background:#f2e8d84d; transition:width .4s,background .4s; }
+.chapter-label { font-size:9px; letter-spacing:.13em; text-transform:uppercase; opacity:0; transform:translateX(5px); transition:opacity .3s,transform .3s; }
+.film-chapters button:hover .chapter-label,.film-chapters button:focus-visible .chapter-label,.film-chapters button[aria-current] .chapter-label { opacity:1; transform:none; }
+.film-chapters button[aria-current] .chapter-mark { width:28px; background:var(--caramel-light); }
+.film-progress { position:absolute; inset:auto 0 0; height:2px; background:#f2e8d81a; }
+.film-progress div { height:100%; background:var(--caramel-light); transform:scaleX(0); transform-origin:left; }
+.quiet-scene { height:80svh; position:relative; overflow:hidden; }
+.quiet-caption { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:8%; background:linear-gradient(transparent,#120905e8); }
+.quiet-caption h1,.quiet-caption h2 { font-family:var(--font-serif); font-size:clamp(2.5rem,5vw,4.5rem); line-height:1.1; margin:16px 0; }
+section[id],footer[id] { scroll-margin-top:75px; }
+a,button { -webkit-tap-highlight-color:transparent; }
+:focus-visible { outline:2px solid var(--caramel-light); outline-offset:6px; }
+@keyframes caption-in { from { opacity:0; transform:translateY(14px); filter:blur(3px); } to { opacity:1; transform:none; filter:blur(0); } }
+@keyframes arrow-drift { 0%,100% { transform:translateY(-3px); } 50% { transform:translateY(4px); } }
+@media(max-width:767px) {
+ .cinema-track { height:560svh; }
+ .film-topline { top:94px; left:6%; right:6%; font-size:8px; }
+ .film-topline span:last-child { display:none; }
+ .film-caption { left:7%; bottom:25%; max-width:88%; padding-right:28px; }
+ .film-caption h1,.film-caption h2 { font-size:clamp(2.7rem,9.8vw,4.2rem); }
+ .film-caption p { max-width:240px; line-height:1.8; font-size:11px; }
+ .film-chapters { right:5%; top:auto; bottom:27%; transform:none; }
+ .chapter-label { display:none; }
+ .film-chapters button { min-height:32px; }
+ .film-chapters button[aria-current] .chapter-mark { width:20px; }
+ .film-detail { display:none; }
+ .film-bottom { bottom:24px; left:7%; right:7%; }
+ .film-skip,.film-scroll { font-size:8px; letter-spacing:.12em; gap:9px; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+/* BUNN: a café first, with the photography carrying the story. */
+.film-caption { left:6%; bottom:22%; max-width:560px; animation:caption-in .65s ease both; }
+.film-caption h1,.film-caption h2 { font-family:var(--font-sans); font-weight:400; font-size:clamp(2rem,3.4vw,3.6rem); line-height:1.15; letter-spacing:-.045em; margin:0 0 18px; }
+.film-caption p { font-size:13px; line-height:1.65; letter-spacing:0; color:#f2e8d8d9; }
+.film-chapters button[aria-current] .chapter-label { opacity:0; }
+.film-chapters button:hover .chapter-label,.film-chapters button:focus-visible .chapter-label { opacity:1; }
+.film-menu-link,.film-scroll,.film-skip { font-size:12px; text-transform:none; letter-spacing:.015em; }
+.film-scroll svg { animation:none; }
+.film-menu-link { border-color:#f2e8d86b; gap:18px; }
+.cinema-finale .film-caption { bottom:29%; max-width:380px; }
+.cinema-finale .film-caption h2 { font-family:var(--font-serif); font-size:clamp(2.6rem,4.4vw,4.3rem); letter-spacing:-.025em; }
+.cinema-shade { background:linear-gradient(90deg,rgba(9,18,11,.42),transparent 68%),linear-gradient(0deg,rgba(18,9,5,.78),transparent 30%,transparent 82%,rgba(9,18,11,.2)); }
+@keyframes caption-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.cafe-menu { padding:82px 0 94px; background:#ede8dd; }
+.cafe-menu-shell { max-width:1280px; margin:0 auto; padding:0 6%; }
+.cafe-menu-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:32px; padding-bottom:28px; border-bottom:1px solid #22130c26; }
+.cafe-menu-heading h2 { font-size:42px; font-weight:500; letter-spacing:-.025em; line-height:1.1; }
+.cafe-menu-heading p { margin-top:12px; font-size:13px; color:#675c4d; }
+.cafe-menu-filters { display:flex; flex-wrap:wrap; gap:22px; }
+.cafe-menu-filters button { position:relative; font-size:12px; color:#6c6357; padding:12px 0; min-height:44px; cursor:pointer; transition:color .2s; }
+.cafe-menu-filters button[aria-pressed="true"] { color:#263729; }
+.cafe-menu-filters button::after { content:""; position:absolute; inset:auto 0 3px; height:1px; background:#263729; transform:scaleX(0); transform-origin:left; transition:transform .25s; }
+.cafe-menu-filters button[aria-pressed="true"]::after,.cafe-menu-filters button:hover::after { transform:scaleX(1); }
+.cafe-menu-layout { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr); gap:7%; padding-top:36px; align-items:start; }
+.cafe-menu-photograph { position:sticky; top:108px; margin:0; }
+.cafe-menu-image { position:relative; aspect-ratio:4/5; background:#d8cebd; overflow:hidden; }
+.cafe-menu-image img { transition:transform 1s ease; }
+.cafe-menu-photograph:hover img { transform:scale(1.025); }
+.cafe-menu-photograph figcaption { display:flex; justify-content:space-between; gap:16px; padding-top:14px; font-size:11px; color:#675c4d; }
+.cafe-menu-list { min-width:0; }
+.cafe-menu-row { display:flex; width:100%; align-items:center; gap:20px; text-align:left; padding:18px 0; border-bottom:1px solid #22130c1c; cursor:pointer; transition:color .25s; }
+.cafe-menu-row:first-child { padding-top:0; }
+.cafe-menu-name { flex:1; min-width:0; font-family:var(--font-serif); font-size:25px; font-weight:500; line-height:1.2; }
+.cafe-menu-notes { display:block; margin-top:8px; font-family:var(--font-sans); font-size:11px; font-weight:400; color:#756551; line-height:1.5; }
+.cafe-menu-price { font-size:13px; font-variant-numeric:tabular-nums; color:#3f4d3b; }
+.cafe-menu-thumb { position:relative; width:58px; height:66px; flex-shrink:0; overflow:hidden; }
+.cafe-menu-thumb img { transition:transform .6s; }
+.cafe-menu-row:hover { color:#756047; }
+.cafe-menu-row:hover .cafe-menu-thumb img { transform:scale(1.06); }
+.origin-facts { display:grid; grid-template-columns:1fr 1fr; gap:22px 30px; padding:25px 0; border-top:1px solid #f2e8d826; }
+.origin-facts dt { font-size:11px; color:#c9baa5; margin-bottom:6px; }
+.origin-facts dd { font-size:13px; line-height:1.65; color:#f2e8d8; }
+#origins button { text-transform:none; letter-spacing:.025em; font-size:13px; }
+#origins h2 { font-size:clamp(2rem,3.3vw,3rem); }
+#origins h2 em { font-style:normal; color:#e6d9c4; }
+#origins h2 + p { text-transform:none; letter-spacing:.02em; font-size:12px; line-height:1.7; }
+#contact { background:#172319; }
+#contact .uppercase { text-transform:none; letter-spacing:.03em; }
+@media(max-width:900px) { .cafe-menu-heading { align-items:flex-start; flex-direction:column; gap:15px; } .cafe-menu-filters { gap:24px; } .cafe-menu-layout { gap:5%; } }
+@media(max-width:767px) {
+ .film-caption { left:7%; bottom:24%; max-width:85%; padding-right:20px; }
+ .film-caption h1,.film-caption h2 { font-size:clamp(1.9rem,7.5vw,2.7rem); }
+ .film-caption p { font-size:12px; max-width:260px; }
+ .film-bottom { gap:12px; }
+ .film-scroll,.film-skip { font-size:11px; }
+ .cinema-finale .film-caption { bottom:14%; max-width:90%; }
+ .cinema-finale .film-caption h2 { font-size:36px; }
+ .cinema-finale .film-menu-link { margin-top:0; padding:8px 0; }
+ .cafe-menu { padding:52px 0 58px; }
+ .cafe-menu-shell { padding:0 7%; }
+ .cafe-menu-heading h2 { font-size:35px; }
+ .cafe-menu-filters { column-gap:20px; row-gap:0; }
+ .cafe-menu-layout { grid-template-columns:1fr; gap:28px; padding-top:25px; }
+ .cafe-menu-photograph { position:static; }
+ .cafe-menu-image { aspect-ratio:3/2; }
+ .cafe-menu-row { gap:15px; padding:16px 0; }
+ .cafe-menu-name { font-size:23px; }
+ .cafe-menu-thumb { width:50px; height:58px; }
+ .cafe-menu-photograph figcaption { font-size:10px; }
+ .origin-facts { gap:20px; }
+}

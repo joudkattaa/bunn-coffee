@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local review output and temporary helpers
+/artifacts/
+/.release-check.cjs
+/playwright-report/
+/test-results/
+*.log
