@@ -5,6 +5,7 @@ import { Navbar } from "./Navbar";
 import { CinemaExperience } from "./CinemaExperience";
 import { MenuSection } from "./MenuSection";
 import { StorySection } from "./StorySection";
+import { RoasterSelection, VisitSection } from "./RoasterSelection";
 import { Footer } from "./Footer";
 import { ReservationModal } from "./ReservationModal";
 
@@ -16,10 +17,12 @@ export function CoffeeExperience() {
       <Navbar onOpenReserve={() => setReserveOpen(true)} />
       <main>
         <CinemaExperience />
+        <RoasterSelection onOpenReserve={() => setReserveOpen(true)} />
         <MenuSection onOpenReserve={() => setReserveOpen(true)} />
         <StorySection onOpenReserve={() => setReserveOpen(true)} />
+        <VisitSection onOpenReserve={() => setReserveOpen(true)} />
       </main>
-      <Footer onOpenReserve={() => setReserveOpen(true)} />
+      <Footer />
       <ReservationModal
         open={reserveOpen}
         onClose={() => setReserveOpen(false)}

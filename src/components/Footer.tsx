@@ -4,11 +4,7 @@ import { useState } from "react";
 import { ArrowUp, Check } from "lucide-react";
 import { BRAND_INFO } from "@/data/bunn";
 
-interface FooterProps {
-  onOpenReserve: () => void;
-}
-
-export function Footer({ onOpenReserve }: FooterProps) {
+export function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [error, setError] = useState("");
@@ -31,7 +27,7 @@ export function Footer({ onOpenReserve }: FooterProps) {
     >
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="grid gap-10 md:grid-cols-12 pb-12 border-b border-[#f2e8d8]/10">
-          <div className="md:col-span-4 space-y-3">
+          <div className="md:col-span-6 space-y-3">
             <p className="font-display text-3xl tracking-[0.26em] font-light">
               BUNN
             </p>
@@ -45,30 +41,7 @@ export function Footer({ onOpenReserve }: FooterProps) {
             </p>
           </div>
 
-          <div className="md:col-span-4 space-y-3 text-sm text-[#c9baa5]">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#d6a16e]">
-              Hours
-            </p>
-            {BRAND_INFO.hours.map((entry) => (
-              <div
-                key={entry.days}
-                className="flex justify-between max-w-xs"
-              >
-                <span>{entry.days}</span>
-                <span className="text-[#f2e8d8]">{entry.time}</span>
-              </div>
-            ))}
-            <button
-              type="button"
-              id="footer-reserve-btn"
-              onClick={onOpenReserve}
-              className="mt-2 inline-block text-[11px] uppercase tracking-[0.22em] text-[#d6a16e] border-b border-[#b47b49]/60 pb-0.5 hover:text-[#f2e8d8] transition-colors cursor-pointer"
-            >
-              Reserve a table
-            </button>
-          </div>
-
-          <div className="md:col-span-4 space-y-3">
+          <div className="md:col-span-6 space-y-3">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#d6a16e]">
               From the roastery
             </p>

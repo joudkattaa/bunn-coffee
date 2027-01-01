@@ -12,6 +12,18 @@ import {
 } from "@/data/bunn";
 import { useReducedMotion } from "@/hooks/useMotionPreferences";
 
+const CATEGORY_PREVIEWS: Record<MenuCategory, string> = {
+  All: "cardamom-cortado",
+  Espresso: "single-origin-espresso",
+  Milk: "velvet-cappuccino",
+  "Cold Brew": "slow-drip-cold-brew",
+  Desserts: "house-tiramisu",
+};
+const PREVIEW_ITEMS = Object.entries(CATEGORY_PREVIEWS).map(([category, id]) => ({
+  category,
+  item: MENU_ITEMS.find(item => item.id === id)!,
+}));
+
 interface MenuSectionProps {
   onOpenReserve: () => void;
 }
@@ -27,10 +39,12 @@ export function MenuSection({ onOpenReserve }: MenuSectionProps) {
     return MENU_ITEMS.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
 
+  const preview = MENU_ITEMS.find(item => item.id === CATEGORY_PREVIEWS[activeCategory])!;
+
   useEffect(() => {
     if (!listRef.current || reducedMotion) return;
     const rows = listRef.current.querySelectorAll("[data-menu-row]");
-    gsap.fromTo(
+    const animation = gsap.fromTo(
       rows,
       { opacity: 0, y: 12 },
       {
@@ -39,9 +53,10 @@ export function MenuSection({ onOpenReserve }: MenuSectionProps) {
         duration: 0.45,
         stagger: 0.035,
         ease: "power2.out",
-        clearProps: "transform",
+        clearProps: "transform,opacity",
       }
     );
+    return () => { animation.revert(); };
   }, [activeCategory, reducedMotion]);
 
   useEffect(() => {
@@ -65,14 +80,22 @@ export function MenuSection({ onOpenReserve }: MenuSectionProps) {
       <div className="cafe-menu-shell">
         <div className="cafe-menu-heading">
           <div><h2 className="font-display">At the coffee bar</h2><p>Espresso, milk, something sweet.</p></div>
-          <div className="cafe-menu-filters" role="group" aria-label="Filter café menu">
+          <div className="cafe-menu-filters" role="group" aria-label="Filter coffee bar menu">
             {MENU_CATEGORIES.map(category => <button key={category} type="button" aria-pressed={activeCategory === category} id={`menu-filter-${category.toLowerCase().replace(/\s+/g, "-")}`} onClick={() => setActiveCategory(category)}>{category === "All" ? "Full menu" : category}</button>)}
           </div>
         </div>
         <div className="cafe-menu-layout">
           <figure className="cafe-menu-photograph">
-            <div className="cafe-menu-image"><Image src="/images/menu-cappuccino.jpg" alt="Freshly poured cappuccino in ceramic, served at the coffee bar" fill sizes="(max-width: 767px) 100vw, 38vw" className="object-cover" /></div>
-            <figcaption><span>Roasted here. Poured here.</span><span>BUNN · Moda</span></figcaption>
+            <button type="button" className="cafe-menu-image menu-preview-button" onClick={() => setSelectedItem(preview)} aria-label={`View details for ${preview.name}`}>
+              {PREVIEW_ITEMS.map(({ category, item }) => <span key={category} className={`menu-preview-layer${activeCategory === category ? " is-active" : ""}`} aria-hidden={activeCategory !== category}><Image src={item.image} alt={activeCategory === category ? item.imageAlt : ""} fill sizes="(max-width: 767px) 100vw, 38vw" className="object-cover" /></span>)}
+              {(activeCategory === "All" || activeCategory === "Milk" || activeCategory === "Espresso") && <span className="cup-steam" aria-hidden="true"><i /><i /><i /></span>}
+              <span className="preview-open" aria-hidden="true">&#8599;</span>
+            </button>
+            <figcaption className="menu-preview-caption" key={activeCategory}>
+              <span className="editorial-label">{activeCategory === "All" ? "A BUNN favourite" : activeCategory}</span>
+              <span className="menu-preview-title">{preview.name}<span>{preview.price}</span></span>
+              <span className="menu-preview-notes">{preview.tastingNotes.join(" / ")}</span>
+            </figcaption>
           </figure>
           <div ref={listRef} className="cafe-menu-list">
             {filteredItems.map(item => <button key={item.id} type="button" data-menu-row id={`menu-item-${item.id}`} onClick={() => setSelectedItem(item)} className="cafe-menu-row">

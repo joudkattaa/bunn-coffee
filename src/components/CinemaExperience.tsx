@@ -31,7 +31,7 @@ export function CinemaExperience() {
     const ctx = gsap.context(() => {
       ScrollTrigger.create({ trigger: trackRef.current, start: "top top", end: "bottom bottom", onUpdate: self => {
         progressRef.current = self.progress;
-        setActive(Math.min(6, Math.floor(self.progress * 7 + 0.21)));
+        setActive(Math.min(6, Math.floor(self.progress * 7)));
         if (lineRef.current) lineRef.current.style.transform = `scaleX(${self.progress})`;
       }});
     }, trackRef);
@@ -47,7 +47,7 @@ export function CinemaExperience() {
       <div className="absolute inset-0"><Image src="/images/journey-branch.jpg" alt={BEATS[0].alt} fill preload sizes="100vw" className="object-cover" /></div>
       <div className="absolute inset-0">{supported && !contextLost ? <WebGLErrorBoundary fallback={<CinemaFallback progressRef={progressRef} />}><CinemaEngine progressRef={progressRef} onContextLost={() => setContextLost(true)} /></WebGLErrorBoundary> : <CinemaFallback progressRef={progressRef} />}</div>
       <div className="cinema-shade" />
-      <div className="film-caption" key={active}>{active === 0 ? <h1>Coffee,<br />from the source.</h1> : <h2>{BEATS[active].title}</h2>}<p>{BEATS[active].note}</p>{active === 6 ? <a href="#menu" className="film-menu-link">Our menu <ArrowUpRight size={16} /></a> : null}</div>
+      <div className="film-caption" key={active}><span className="film-eyebrow">{active === 0 ? "BUNN / Specialty coffee & roastery" : `${String(active + 1).padStart(2, "0")} / ${BEATS[active].name}`}</span>{active === 0 ? <h1>Good coffee.<br /><em>From the source.</em></h1> : <h2>{BEATS[active].title}</h2>}<p>{BEATS[active].note}</p>{active === 6 ? <a href="#menu" className="film-menu-link">Our menu <ArrowUpRight size={16} /></a> : null}</div>
       <div className="film-bottom"><button className="film-scroll" onClick={() => active === 6 ? document.getElementById("menu")?.scrollIntoView({behavior:"smooth"}) : seek(active + 1)} aria-label="Continue the coffee journey"><ArrowDown size={15} /><span>Follow the coffee</span></button><a href="#menu" className="film-skip">The coffee bar <ArrowUpRight size={14} /></a></div>
       <nav className="film-chapters" aria-label="Coffee journey chapters">{BEATS.map((beat, i) => <button key={beat.name} onClick={() => seek(i)} aria-label={`Chapter ${i + 1}: ${beat.name}`} aria-current={active === i ? "step" : undefined}><span className="chapter-label">{beat.name}</span><span className="chapter-mark" /></button>)}</nav>
       <div className="film-progress" aria-hidden="true"><div ref={lineRef} /></div>

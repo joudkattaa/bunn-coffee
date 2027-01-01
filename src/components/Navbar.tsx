@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: "#film", label: "Our coffee" },
   { href: "#menu", label: "Menu" },
   { href: "#origins", label: "Origins" },
-  { href: "#contact", label: "Visit" },
+  { href: "#visit", label: "Visit" },
 ];
 
 export function Navbar({ onOpenReserve }: NavbarProps) {

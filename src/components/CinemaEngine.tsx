@@ -148,7 +148,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     if (idx == 0) {
       // Start lush wide branch -> smoothly dive straight into central ripe cherry cluster
       float ease = smoothstep(0.0, 1.0, localT);
-      float zoom = mix(1.02, 1.88, ease * ease * 0.72 + ease * 0.28);
+      float zoom = mix(1.02, 1.48, ease * ease * 0.72 + ease * 0.28);
       vec2 focus = mix(vec2(0.50, 0.50), vec2(0.525, 0.48), ease) + parallax * 0.028;
       vec2 uv = coverUv(screenUv, uAsp0.x / uAsp0.y, viewAspect, zoom, focus, -0.02 * ease);
       return gradeScene(sampleSafe(uTex0, uv), 0, localT, screenUv);
@@ -261,7 +261,7 @@ const FRAGMENT_SHADER = /* glsl */ `
       vec2 sUv2 = vec2(vUv.x * 5.2 - uTime * 0.08, vUv.y * 3.6 - uTime * 0.38);
       float s = fbm(sUv1) * 0.65 + fbm(sUv2) * 0.35;
       float vertMask = smoothstep(0.0, 0.45, vUv.y) * smoothstep(1.05, 0.2, vUv.y);
-      float smokeAmt = smoothstep(0.32, 0.82, s) * vertMask * smokeWeight * 0.56;
+      float smokeAmt = smoothstep(0.32, 0.82, s) * vertMask * smokeWeight * 0.24;
       vec3 smokeCol = mix(vec3(0.84, 0.68, 0.50), vec3(0.95, 0.89, 0.81), smoothstep(0.15, 0.85, vUv.y));
       col = mix(col, smokeCol, smokeAmt);
     }
@@ -325,7 +325,7 @@ function CinemaQuad({ progressRef }: CinemaQuadProps) {
   // Ambient dust motes / forest pollen / roasting embers
   const particleData = useMemo(() => {
     const rand = seededRandom(8241);
-    const count = 110;
+    const count = 48;
     const positions = new Float32Array(count * 3);
     const speeds = new Float32Array(count);
     const phases = new Float32Array(count);
@@ -416,7 +416,7 @@ function CinemaQuad({ progressRef }: CinemaQuadProps) {
       posAttr.needsUpdate = true;
 
       const pMat = particlesRef.current.material as THREE.PointsMaterial;
-      pMat.opacity = 0.07 + isRoast * 0.14 + isGrind * 0.10;
+      pMat.opacity = 0.035 + isRoast * 0.07 + isGrind * 0.05;
       if (isRoast > 0.3) {
         pMat.color.setHex(0xe89b52); // glowing roasting embers
       } else if (isGrind > 0.3) {
